@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: feedconnect-backend
+  config:
+    import: "optional:file:../.env[.properties]"
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: feedconnect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+feedconnect:
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+  food:
+    expiration-delay-ms: ${FOOD_EXPIRATION_DELAY_MS:60000}
+    safety-policy:
+      mode: ${FOOD_SAFETY_POLICY_MODE:disabled}
+      require-ingredient-disclosure: ${FOOD_SAFETY_REQUIRE_INGREDIENT_DISCLOSURE:true}
+      require-storage-disclosure: ${FOOD_SAFETY_REQUIRE_STORAGE_DISCLOSURE:true}
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    issuer: ${JWT_ISSUER:feedconnect}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:PT15M}
+    refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:P30D}
+  otp:
+    hmac-secret-base64: ${OTP_HMAC_SECRET_BASE64:${JWT_SECRET_BASE64}}
+  dev-admin-bootstrap:
+    enabled: ${FEEDCONNECT_DEV_ADMIN_BOOTSTRAP_ENABLED:false}
+    email: ${FEEDCONNECT_DEV_ADMIN_BOOTSTRAP_EMAIL:}
+    password: ${FEEDCONNECT_DEV_ADMIN_BOOTSTRAP_PASSWORD:}
