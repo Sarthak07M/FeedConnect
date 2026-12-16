@@ -30,6 +30,7 @@ jobs:
       POSTGRES_USER: feedconnect
       POSTGRES_PASSWORD: ci-only-password
       JWT_SECRET_BASE64: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      OTP_HMAC_SECRET_BASE64: YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXowMTIzNDU=
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
