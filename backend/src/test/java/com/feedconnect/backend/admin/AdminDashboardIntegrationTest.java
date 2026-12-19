@@ -167,7 +167,7 @@ class AdminDashboardIntegrationTest {
 				BigDecimal.ZERO,
 				quantityUnit,
 				now);
-		UUID expiredListing = insertListing(
+		insertListing(
 				provider,
 				"Expired listing",
 				"EXPIRED",

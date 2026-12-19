@@ -268,7 +268,7 @@ public class FoodRequestService {
 				.isPresent()) {
 			throw requestNotFound();
 		}
-		RecipientRequirement requirement = requirementRepository
+		requirementRepository
 				.findByIdForUpdate(requestRepository.findRequirementIdById(requestId)
 						.orElseThrow(this::requestNotFound))
 				.orElseThrow(this::requirementNotFound);

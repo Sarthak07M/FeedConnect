@@ -12,7 +12,6 @@ import java.util.concurrent.TimeUnit;
 
 import com.feedconnect.backend.auth.service.JwtTokenService;
 import com.feedconnect.backend.delivery.domain.DeliveryAssignmentStatus;
-import com.feedconnect.backend.food.service.FoodListingService;
 import com.feedconnect.backend.users.domain.UserRole;
 import com.feedconnect.backend.users.entity.User;
 import com.feedconnect.backend.users.repository.UserRepository;
@@ -69,9 +68,6 @@ class DeliveryAssignmentIntegrationTest {
 
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
-
-	@Autowired
-	private FoodListingService foodListingService;
 
 	@BeforeEach
 	void removeStaleTestAccounts() {

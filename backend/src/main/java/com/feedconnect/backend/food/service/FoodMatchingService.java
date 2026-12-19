@@ -16,7 +16,6 @@ import com.feedconnect.backend.users.domain.AccountStatus;
 import com.feedconnect.backend.users.domain.ProfileVerificationStatus;
 import com.feedconnect.backend.users.domain.UserRole;
 import com.feedconnect.backend.users.entity.User;
-import com.feedconnect.backend.users.entity.UserProfile;
 import com.feedconnect.backend.users.repository.UserProfileRepository;
 import com.feedconnect.backend.users.repository.UserRepository;
 import org.springframework.data.domain.Page;
@@ -60,7 +59,7 @@ public class FoodMatchingService {
 		if (provider.getRole() != UserRole.FOOD_PROVIDER) {
 			throw forbidden();
 		}
-		UserProfile profile = userProfileRepository.findById(providerId)
+		userProfileRepository.findById(providerId)
 				.filter(item -> item.getVerificationStatus() == ProfileVerificationStatus.VERIFIED)
 				.orElseThrow(this::providerNotVerified);
 		if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
