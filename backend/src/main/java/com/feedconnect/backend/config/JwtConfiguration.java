@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
@@ -65,8 +66,7 @@ public class JwtConfiguration {
 	}
 
 	private JwtDecoder jwtDecoder(SecretKey key, JwtProperties properties, String tokenType) {
-		return jwtDecoder(key, properties, tokenType, jwt ->
-				org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.success());
+		return jwtDecoder(key, properties, tokenType, jwt -> OAuth2TokenValidatorResult.success());
 	}
 
 	private JwtDecoder jwtDecoder(
@@ -78,8 +78,8 @@ public class JwtConfiguration {
 				.macAlgorithm(MacAlgorithm.HS256)
 				.build();
 		OAuth2TokenValidator<Jwt> typeValidator = jwt -> tokenType.equals(jwt.getClaimAsString("token_type"))
-				? org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.success()
-				: org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.failure(
+				? OAuth2TokenValidatorResult.success()
+				: OAuth2TokenValidatorResult.failure(
 						new OAuth2Error("invalid_token", "Invalid token type.", null));
 		decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
 				JwtValidators.createDefaultWithIssuer(properties.issuer()),
@@ -94,7 +94,7 @@ public class JwtConfiguration {
 				UUID userId = UUID.fromString(jwt.getSubject());
 				UserRole role = UserRole.valueOf(jwt.getClaimAsString("role"));
 				if (userRepository.existsByIdAndStatusAndRole(userId, AccountStatus.ACTIVE, role)) {
-					return org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.success();
+					return OAuth2TokenValidatorResult.success();
 				}
 			} catch (IllegalArgumentException | NullPointerException exception) {
 				return invalidToken();
@@ -103,8 +103,8 @@ public class JwtConfiguration {
 		};
 	}
 
-	private org.springframework.security.oauth2.core.OAuth2TokenValidatorResult invalidToken() {
-		return org.springframework.security.oauth2.core.OAuth2TokenValidatorResult.failure(
+	private OAuth2TokenValidatorResult invalidToken() {
+		return OAuth2TokenValidatorResult.failure(
 				new OAuth2Error("invalid_token", "The account is inactive or its role has changed.", null));
 	}
 }

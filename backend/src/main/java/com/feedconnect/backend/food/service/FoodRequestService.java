@@ -3,7 +3,6 @@ package com.feedconnect.backend.food.service;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -25,7 +24,6 @@ import com.feedconnect.backend.food.entity.FoodAllocation;
 import com.feedconnect.backend.food.entity.FoodAllocationEvent;
 import com.feedconnect.backend.food.entity.FoodListing;
 import com.feedconnect.backend.food.entity.FoodListingEvent;
-import com.feedconnect.backend.food.entity.FoodListingSuitability;
 import com.feedconnect.backend.food.entity.FoodRequest;
 import com.feedconnect.backend.food.entity.FoodRequestEvent;
 import com.feedconnect.backend.food.repository.FoodAllocationEventRepository;

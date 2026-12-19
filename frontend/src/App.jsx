@@ -19,16 +19,42 @@ const roles = [
 ]
 
 const rolePages = [
-  { path: 'provider', label: 'Provider workspace', roles: ['FOOD_PROVIDER'] },
+  {
+    path: 'provider',
+    label: 'Provider workspace',
+    roles: ['FOOD_PROVIDER'],
+    element: <ProviderListingsPage />,
+  },
   {
     path: 'recipient',
     label: 'Recipient workspace',
     roles: ['ANIMAL_NGO', 'INDIVIDUAL_FEEDER'],
+    element: <RecipientManagementPage />,
   },
-  { path: 'delivery', label: 'Delivery workspace', roles: ['DELIVERY_PARTNER'] },
-  { path: 'admin', label: 'Admin dashboard', roles: ['ADMIN'] },
-  { path: 'admin/profiles', label: 'Profile verification', roles: ['ADMIN'] },
-  { path: 'admin/deliveries', label: 'Delivery oversight', roles: ['ADMIN'] },
+  {
+    path: 'delivery',
+    label: 'Delivery workspace',
+    roles: ['DELIVERY_PARTNER'],
+    element: <DeliveryWorkspacePage />,
+  },
+  {
+    path: 'admin',
+    label: 'Admin dashboard',
+    roles: ['ADMIN'],
+    element: <AdminDashboardPage />,
+  },
+  {
+    path: 'admin/profiles',
+    label: 'Profile verification',
+    roles: ['ADMIN'],
+    element: <AdminVerificationPage />,
+  },
+  {
+    path: 'admin/deliveries',
+    label: 'Delivery oversight',
+    roles: ['ADMIN'],
+    element: <AdminDeliveryAssignmentsPage />,
+  },
 ]
 
 function AuthPage({ registering }) {
@@ -236,18 +262,6 @@ function Dashboard() {
   )
 }
 
-function WorkspacePlaceholder({ title }) {
-  return (
-    <main className="mx-auto min-h-screen max-w-3xl px-6 py-12">
-      <Link className="text-sm font-semibold text-emerald-800 underline" to="/app">
-        Back to account
-      </Link>
-      <h1 className="mt-6 text-3xl font-bold text-slate-950">{title}</h1>
-      <p className="mt-2 text-slate-600">This workspace will be implemented in a later phase.</p>
-    </main>
-  )
-}
-
 function AppRoutes() {
   return (
     <Routes>
@@ -258,22 +272,7 @@ function AppRoutes() {
         <Route path="/app/profile" element={<ProfilePage />} />
         {rolePages.map((page) => (
           <Route element={<RoleRoute allowedRoles={page.roles} />} key={page.path}>
-            <Route
-              path={`/app/${page.path}`}
-              element={page.path === 'admin'
-                ? <AdminDashboardPage />
-                : page.path === 'admin/profiles'
-                  ? <AdminVerificationPage />
-                : page.path === 'admin/deliveries'
-                  ? <AdminDeliveryAssignmentsPage />
-                : page.path === 'provider'
-                  ? <ProviderListingsPage />
-                  : page.path === 'recipient'
-                    ? <RecipientManagementPage />
-                    : page.path === 'delivery'
-                      ? <DeliveryWorkspacePage />
-                      : <WorkspacePlaceholder title={page.label} />}
-            />
+            <Route path={`/app/${page.path}`} element={page.element} />
           </Route>
         ))}
       </Route>

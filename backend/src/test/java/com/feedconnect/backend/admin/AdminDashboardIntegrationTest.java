@@ -152,9 +152,9 @@ class AdminDashboardIntegrationTest {
 		User provider = createUser("provider", UserRole.FOOD_PROVIDER);
 		User recipient = createUser("recipient", UserRole.ANIMAL_NGO);
 		User partner = createUser("partner", UserRole.DELIVERY_PARTNER);
-		String quantityUnit = "p11-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-		String searchText = "p11-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
-		String auditAction = ("P11_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12))
+		String quantityUnit = "unit-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+		String searchText = "adm-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+		String auditAction = ("ADM_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12))
 				.toUpperCase(Locale.ROOT);
 		String listingTitle = searchText + " delivered listing";
 
@@ -169,7 +169,7 @@ class AdminDashboardIntegrationTest {
 				now);
 		UUID expiredListing = insertListing(
 				provider,
-				"Phase 11 expired listing",
+				"Expired listing",
 				"EXPIRED",
 				new BigDecimal("3.000"),
 				new BigDecimal("2.500"),
@@ -177,7 +177,7 @@ class AdminDashboardIntegrationTest {
 				now);
 		insertListing(
 				provider,
-				"Phase 11 active listing",
+				"Active listing",
 				"ACTIVE",
 				new BigDecimal("1.000"),
 				new BigDecimal("1.000"),
@@ -268,8 +268,8 @@ class AdminDashboardIntegrationTest {
 
 	private User createUser(String label, UserRole role) {
 		User user = new User(
-				"phase11-" + label + "-" + UUID.randomUUID() + "@example.test",
-				passwordEncoder.encode("test-password-phase11"),
+				"admin-test-" + label + "-" + UUID.randomUUID() + "@example.test",
+				passwordEncoder.encode("test-password-admin"),
 				role);
 		return userRepository.saveAndFlush(user);
 	}

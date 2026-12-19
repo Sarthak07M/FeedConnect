@@ -65,17 +65,6 @@ export function AuthProvider({ children }) {
         setSession(authenticatedSession)
         return authenticatedSession
       },
-      refresh: async () => {
-        if (!session?.refreshToken) {
-          throw new Error('Sign in again to continue.')
-        }
-        const result = await request('/api/v1/auth/refresh', {
-          refreshToken: session.refreshToken,
-        })
-        const refreshedSession = { ...result, user: session.user }
-        setSession(refreshedSession)
-        return refreshedSession
-      },
       logout: async () => {
         if (session?.refreshToken) {
           await request('/api/v1/auth/logout', { refreshToken: session.refreshToken })
@@ -148,7 +137,7 @@ export function AuthProvider({ children }) {
       getAdminAuditEvents: async (page = 0, size = 10, filters = {}) => {
         const query = new URLSearchParams({ page: String(page), size: String(size) })
         for (const field of ['aggregateType', 'action', 'from', 'to']) {
-          if (filters[field]) query.set(field === 'aggregateType' ? 'aggregateType' : field, filters[field])
+          if (filters[field]) query.set(field, filters[field])
         }
         return request(
           `/api/v1/admin/audit-events?${query}`,

@@ -33,7 +33,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class OtpChallengeService {
 
-	private static final int OTP_LENGTH = 6;
 	private static final int MAX_ATTEMPTS = 5;
 	private static final int MAX_ISSUANCES_PER_HOUR = 5;
 	private static final Duration CHALLENGE_TTL = Duration.ofMinutes(10);

@@ -171,18 +171,22 @@ export default function RecipientManagementPage() {
     }
   }
 
-  function updateUtilization(assignmentId, field, value) {
+  function updateUtilization(assignmentId, field, value, quantityDelivered) {
     setUtilizationForms((current) => ({
       ...current,
       [assignmentId]: {
-        ...utilizationForm(assignmentId),
+        ...(current[assignmentId] ?? {
+          status: 'UTILIZED',
+          quantityUtilized: String(quantityDelivered ?? ''),
+          notes: '',
+        }),
         [field]: value,
       },
     }))
   }
 
-  async function submitUtilization(assignmentId) {
-    const form = utilizationForm(assignmentId)
+  async function submitUtilization(assignmentId, quantityDelivered) {
+    const form = utilizationForm(assignmentId, quantityDelivered)
     setError('')
     setNotice('')
     try {
@@ -372,14 +376,21 @@ export default function RecipientManagementPage() {
                         item.deliveryAssignmentId,
                         'status',
                         status,
+                        item.quantityDelivered,
                       )
                       if (status === 'UNSUITABLE') {
-                        updateUtilization(item.deliveryAssignmentId, 'quantityUtilized', '0')
+                        updateUtilization(
+                          item.deliveryAssignmentId,
+                          'quantityUtilized',
+                          '0',
+                          item.quantityDelivered,
+                        )
                       } else if (status === 'UTILIZED') {
                         updateUtilization(
                           item.deliveryAssignmentId,
                           'quantityUtilized',
-                          String(item.quantityDelivered),
+                          String(item.quantityDelivered ?? ''),
+                          item.quantityDelivered,
                         )
                       }
                     }}
@@ -399,6 +410,7 @@ export default function RecipientManagementPage() {
                       item.deliveryAssignmentId,
                       'quantityUtilized',
                       event.target.value,
+                      item.quantityDelivered,
                     )}
                     step="0.001"
                     type="number"
@@ -414,13 +426,14 @@ export default function RecipientManagementPage() {
                       item.deliveryAssignmentId,
                       'notes',
                       event.target.value,
+                      item.quantityDelivered,
                     )}
                     value={utilizationForm(item.deliveryAssignmentId, item.quantityDelivered).notes}
                   />
                 </label>
                 <button
                   className="justify-self-start rounded bg-emerald-700 px-3 py-1.5 text-sm font-semibold text-white sm:col-span-3"
-                  onClick={() => submitUtilization(item.deliveryAssignmentId)}
+                  onClick={() => submitUtilization(item.deliveryAssignmentId, item.quantityDelivered)}
                   type="button"
                 >
                   Save utilization report
